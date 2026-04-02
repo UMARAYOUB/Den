@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DentCare — App UI Design</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --blue: #1565C0;
+    --blue-light: #42A5F5;
+    --blue-mid: #1E88E5;
+    --green: #43A047;
+    --green-light: #66BB6A;
+    --white: #FFFFFF;
+    --off-white: #F0F6FF;
+    --text-dark: #0D1B2A;
+    --text-mid: #4A6080;
+    --text-light: #8BAAC8;
+    --shadow: 0 8px 32px rgba(21,101,192,0.13);
+    --radius: 22px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #dbeafe 0%, #e8f5e9 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 48px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #0D2B6B;
+    margin-bottom: 6px;
+  }
+  .page-header h1 span { color: #43A047; }
+  .page-header p {
+    font-size: 0.85rem;
+    color: #4A6080;
+    letter-spacing: 1px;
+  }
+
+  .screens-row {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 1300px;
+  }
+
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+  .phone {
+    width: 220px;
+    min-height: 460px;
+    background: #0D1B2A;
+    border-radius: 38px;
+    padding: 10px;
+    box-shadow: 0 24px 64px rgba(13,27,42,0.28), inset 0 0 0 1.5px #2a3f5f;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .phone-notch {
+    width: 60px; height: 10px;
+    background: #0D1B2A;
+    border-radius: 0 0 8px 8px;
+    margin: 0 auto 6px;
+  }
+
+  .screen {
+    background: var(--white);
+    border-radius: 28px;
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .screen-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #0D2B6B;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0.8;
+  }
+
+  /* ── SPLASH ── */
+  .splash-screen {
+    background: linear-gradient(160deg, #0D2B6B 0%, #1565C0 55%, #1E88E5 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    gap: 0;
+  }
+  .splash-logo-ring {
+    width: 78px; height: 78px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.18);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+    position: relative;
+    animation: pulse-ring 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse-ring {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.18); }
+    50% { box-shadow: 0 0 0 10px rgba(255,255,255,0.04); }
+  }
+  .splash-tooth { font-size: 2.4rem; animation: tooth-bob 2s ease-in-out infinite; }
+  @keyframes tooth-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .splash-sparkle { position: absolute; font-size: 0.65rem; animation: sparkle 1.8s ease-in-out infinite; }
+  .splash-sparkle:nth-child(1) { top: 5px; right: 10px; animation-delay: 0.4s; }
+  .splash-sparkle:nth-child(3) { bottom: 8px; left: 8px; animation-delay: 0.9s; }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+  .splash-brand { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: #fff; margin-bottom: 4px; }
+  .splash-brand span { color: #66BB6A; }
+  .splash-tagline { font-size: 0.58rem; color: rgba(255,255,255,0.6); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 24px; }
+  .splash-bar { width: 80px; height: 3px; background: rgba(255,255,255,0.15); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+  .splash-bar-fill { height: 100%; background: linear-gradient(90deg, #66BB6A, #42A5F5); border-radius: 2px; animation: bar-grow 2s ease-in-out infinite alternate; }
+  @keyframes bar-grow { from { width: 15%; } to { width: 100%; } }
+  .splash-loading-text { font-size: 0.55rem; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
+
+  /* ── LOGIN ── */
+  .login-screen { background: var(--white); }
+  .login-header {
+    background: linear-gradient(135deg, #1565C0, #1E88E5);
+    padding: 20px 16px 28px;
+    position: relative; overflow: hidden;
+  }
+  .login-header::before {
+    content: ''; position: absolute;
+    bottom: -14px; left: -10px;
+    width: 130%; height: 30px;
+    background: var(--white); border-radius: 50%;
+  }
+  .login-header-logo { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .login-header-logo span { font-size: 1.1rem; }
+  .login-header-brand { font-family: 'Playfair Display', serif; font-size: 1rem; color: #fff; }
+  .login-header-brand em { color: #A5D6A7; font-style: normal; }
+  .login-welcome { font-size: 0.58rem; color: rgba(255,255,255,0.65); letter-spacing: 1.5px; text-transform: uppercase; }
+  .login-body { padding: 22px 16px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .login-tab-row { display: flex; background: var(--off-white); border-radius: 12px; padding: 3px; margin-bottom: 4px; }
+  .login-tab { flex: 1; text-align: center; font-size: 0.6rem; font-weight: 600; padding: 5px 0; border-radius: 9px; color: var(--text-light); cursor: pointer; }
+  .login-tab.active { background: #fff; color: var(--blue); box-shadow: 0 2px 8px rgba(21,101,192,0.1); }
+  .login-field { display: flex; align-items: center; gap: 7px; background: var(--off-white); border-radius: 11px; padding: 8px 11px; border: 1.5px solid transparent; }
+  .login-field.focused { border-color: var(--blue-light); }
+  .login-field-icon { font-size: 0.75rem; opacity: 0.5; }
+  .login-field-placeholder { font-size: 0.6rem; color: var(--text-light); }
+  .login-forgot { font-size: 0.52rem; color: var(--blue-mid); text-align: right; }
+  .login-btn { background: linear-gradient(135deg, #1565C0, #42A5F5); color: #fff; border-radius: 12px; padding: 10px; text-align: center; font-size: 0.65rem; font-weight: 600; box-shadow: 0 4px 16px rgba(21,101,192,0.25); }
+  .login-divider { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+  .login-divider-line { flex: 1; height: 1px; background: #e0eaf5; }
+  .login-divider-text { font-size: 0.52rem; color: var(--text-light); }
+  .login-social-row { display: flex; gap: 7px; }
+  .login-social { flex: 1; background: var(--off-white); border-radius: 10px; padding: 6px; text-align: center; font-size: 0.62rem; }
+
+  /* ── DASHBOARD ── */
+  .dash-screen { background: var(--off-white); }
+  .dash-header { background: linear-gradient(135deg, #0D2B6B, #1565C0); padding: 14px 14px 22px; position: relative; overflow: hidden; }
+  .dash-header-wave { position: absolute; bottom: -12px; left: -5%; width: 110%; height: 24px; background: var(--off-white); border-radius: 50%; }
+  .dash-header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .dash-brand { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #fff; }
+  .dash-brand em { color: #A5D6A7; font-style: normal; }
+  .dash-avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #42A5F5, #66BB6A); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; border: 2px solid rgba(255,255,255,0.3); }
+  .dash-greeting { font-size: 0.56rem; color: rgba(255,255,255,0.65); }
+  .dash-stats-row { display: flex; gap: 7px; padding: 14px 12px 8px; }
+  .dash-stat { flex: 1; background: #fff; border-radius: 13px; padding: 8px 6px; text-align: center; box-shadow: var(--shadow); }
+  .dash-stat-num { font-size: 0.95rem; font-weight: 700; color: var(--blue); }
+  .dash-stat-label { font-size: 0.47rem; color: var(--text-light); letter-spacing: 0.5px; }
+  .dash-section-title { font-size: 0.58rem; font-weight: 700; color: var(--text-mid); letter-spacing: 1px; text-transform: uppercase; padding: 0 12px 7px; }
+  .dash-btn-row { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 10px; }
+  .dash-btn { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 11px 13px; position: relative; overflow: hidden; }
+  .dash-btn.xray { background: linear-gradient(135deg, #0D2B6B, #1565C0); box-shadow: 0 6px 20px rgba(21,101,192,0.28); }
+  .dash-btn.clinical { background: linear-gradient(135deg, #1B5E20, #43A047); box-shadow: 0 6px 20px rgba(67,160,71,0.28); }
+  .dash-btn-shine { position: absolute; top: 0; left: -40px; width: 60px; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent); transform: skewX(-20deg); animation: shine 3s ease-in-out infinite; }
+  .dash-btn.clinical .dash-btn-shine { animation-delay: 1.5s; }
+  @keyframes shine { 0% { left: -40px; opacity: 0; } 20% { opacity: 1; } 40%, 100% { left: 110%; opacity: 0; } }
+  .dash-btn-icon { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .dash-btn-text { flex: 1; }
+  .dash-btn-title { font-size: 0.65rem; font-weight: 600; color: #fff; display: block; }
+  .dash-btn-subtitle { font-size: 0.5rem; color: rgba(255,255,255,0.65); display: block; }
+  .dash-btn-arrow { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+  .dash-recent { padding: 0 12px 10px; }
+  .dash-recent-item { display: flex; align-items: center; gap: 7px; background: #fff; border-radius: 10px; padding: 7px 9px; margin-bottom: 5px; box-shadow: 0 2px 8px rgba(21,101,192,0.07); }
+  .dash-recent-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dash-recent-info { flex: 1; }
+  .dash-recent-name { font-size: 0.55rem; font-weight: 600; color: var(--text-dark); }
+  .dash-recent-time { font-size: 0.47rem; color: var(--text-light); }
+  .dash-recent-badge { font-size: 0.45rem; padding: 2px 6px; border-radius: 20px; font-weight: 600; }
+  .badge-normal { background: #E8F5E9; color: #2E7D32; }
+  .badge-review { background: #FFF3E0; color: #E65100; }
+
+  /* ── UPLOAD ── */
+  .upload-screen { background: var(--off-white); }
+  .upload-header { background: linear-gradient(135deg, #0D2B6B, #1565C0); padding: 12px 14px 20px; position: relative; overflow: hidden; }
+  .upload-header-wave { position: absolute; bottom: -12px; left: -5%; width: 110%; height: 24px; background: var(--off-white); border-radius: 50%; }
+  .upload-header-top { display: flex; align-items: center; gap: 8px; }
+  .upload-back { width: 22px; height: 22px; border-radius: 8px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #fff; }
+  .upload-title { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #fff; }
+  .upload-subtitle { font-size: 0.5rem; color: rgba(255,255,255,0.6); margin-top: 1px; }
+  .upload-body { padding: 14px 12px; display: flex; flex-direction: column; gap: 9px; }
+  .upload-zone { background: #fff; border: 2px dashed #90CAF9; border-radius: 16px; padding: 18px 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; position: relative; overflow: hidden; }
+  .upload-zone-bg { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(21,101,192,0.03), rgba(66,165,245,0.06)); }
+  .upload-zone-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #E3F2FD, #BBDEFB); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; position: relative; animation: upload-float 2.5s ease-in-out infinite; }
+  @keyframes upload-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .upload-zone-title { font-size: 0.62rem; font-weight: 600; color: var(--text-dark); position: relative; }
+  .upload-zone-sub { font-size: 0.5rem; color: var(--text-light); position: relative; }
+  .upload-zone-btn { background: linear-gradient(135deg, #1565C0, #42A5F5); color: #fff; border-radius: 9px; padding: 6px 16px; font-size: 0.58rem; font-weight: 600; position: relative; box-shadow: 0 3px 10px rgba(21,101,192,0.2); }
+  .upload-or { display: flex; align-items: center; gap: 6px; }
+  .upload-or-line { flex: 1; height: 1px; background: #dce8f5; }
+  .upload-or-text { font-size: 0.5rem; color: var(--text-light); }
+  .upload-camera-btn { background: #fff; border: 1.5px solid #BBDEFB; border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(21,101,192,0.07); }
+  .upload-camera-icon { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #E3F2FD, #BBDEFB); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+  .upload-camera-text { font-size: 0.58rem; font-weight: 600; color: var(--text-dark); }
+  .upload-camera-sub { font-size: 0.48rem; color: var(--text-light); }
+  .upload-tip { background: #FFF8E1; border-radius: 10px; padding: 7px 9px; display: flex; gap: 6px; align-items: flex-start; }
+  .upload-tip-icon { font-size: 0.7rem; }
+  .upload-tip-text { font-size: 0.5rem; color: #795548; line-height: 1.5; }
+
+  /* ── RESULT ── */
+  .result-screen { background: var(--off-white); }
+  .result-header { background: linear-gradient(135deg, #1B5E20, #43A047); padding: 12px 14px 20px; position: relative; overflow: hidden; }
+  .result-header-wave { position: absolute; bottom: -12px; left: -5%; width: 110%; height: 24px; background: var(--off-white); border-radius: 50%; }
+  .result-header-top { display: flex; align-items: center; gap: 8px; }
+  .result-back { width: 22px; height: 22px; border-radius: 8px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #fff; }
+  .result-title { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #fff; }
+  .result-subtitle { font-size: 0.5rem; color: rgba(255,255,255,0.65); margin-top: 1px; }
+  .result-body { padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .result-image-preview { background: #fff; border-radius: 14px; padding: 8px; box-shadow: var(--shadow); text-align: center; }
+  .result-img-area { height: 60px; background: linear-gradient(160deg, #E3F2FD, #E8F5E9); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 5px; }
+  .result-img-meta { font-size: 0.5rem; color: var(--text-light); }
+  .result-status-card { background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 10px; }
+  .result-status-icon { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #E8F5E9, #C8E6C9); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; animation: pop-in 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes pop-in { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-status-title { font-size: 0.65rem; font-weight: 700; color: #2E7D32; }
+  .result-status-sub { font-size: 0.5rem; color: var(--text-light); }
+  .result-findings { background: #fff; border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); }
+  .result-findings-title { font-size: 0.6rem; font-weight: 700; color: var(--text-dark); margin-bottom: 7px; }
+  .result-bar-row { margin-bottom: 7px; }
+  .result-bar-label-row { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .result-bar-label { font-size: 0.52rem; color: var(--text-mid); }
+  .result-bar-pct { font-size: 0.52rem; font-weight: 700; }
+  .result-bar-track { height: 5px; background: var(--off-white); border-radius: 3px; overflow: hidden; }
+  .result-bar-fill { height: 100%; border-radius: 3px; animation: bar-anim 1.2s ease-out forwards; }
+  @keyframes bar-anim { from { width: 0; } }
+  .result-action-row { display: flex; gap: 7px; }
+  .result-action-btn { flex: 1; border-radius: 11px; padding: 9px 6px; text-align: center; font-size: 0.58rem; font-weight: 600; }
+  .result-action-btn.primary { background: linear-gradient(135deg, #43A047, #66BB6A); color: #fff; box-shadow: 0 4px 12px rgba(67,160,71,0.25); }
+  .result-action-btn.secondary { background: #fff; color: var(--blue); border: 1.5px solid #BBDEFB; }
+
+  /* COLOR PALETTE SECTION */
+  .palette-section {
+    margin-top: 48px;
+    width: 100%;
+    max-width: 1300px;
+    background: #fff;
+    border-radius: 24px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 32px rgba(21,101,192,0.1);
+  }
+  .palette-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #0D2B6B;
+    margin-bottom: 20px;
+  }
+  .palette-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .palette-chip { display: flex; align-items: center; gap: 10px; }
+  .palette-color { width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); flex-shrink: 0; }
+  .palette-info { }
+  .palette-name { font-size: 0.7rem; font-weight: 600; color: #0D1B2A; }
+  .palette-hex { font-size: 0.62rem; color: #8BAAC8; font-family: monospace; }
+
+  .specs-section {
+    margin-top: 24px;
+    width: 100%;
+    max-width: 1300px;
+    background: #fff;
+    border-radius: 24px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 32px rgba(21,101,192,0.1);
+  }
+  .specs-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #0D2B6B; margin-bottom: 16px; }
+  .specs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .spec-card { background: var(--off-white); border-radius: 14px; padding: 14px; }
+  .spec-label { font-size: 0.6rem; font-weight: 700; color: var(--text-mid); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .spec-value { font-size: 0.75rem; font-weight: 600; color: var(--text-dark); font-family: monospace; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Dent<span>Care</span> — App UI Design</h1>
+  <p>Complete 5-Screen Mobile App Design · HTML to Figma Ready</p>
+</div>
+
+<div class="screens-row">
+
+  <!-- SCREEN 1: SPLASH -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="screen splash-screen">
+        <div class="splash-logo-ring">
+          <span class="splash-sparkle">✦</span>
+          <span class="splash-tooth">🦷</span>
+          <span class="splash-sparkle">✦</span>
+        </div>
+        <div class="splash-brand">Dent<span>Care</span></div>
+        <div class="splash-tagline">AI Dental Analysis</div>
+        <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+        <div class="splash-loading-text">Loading...</div>
+      </div>
+    </div>
+    <div class="screen-label">1 · Splash / Intro</div>
+  </div>
+
+  <!-- SCREEN 2: LOGIN -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="screen login-screen">
+        <div class="login-header">
+          <div class="login-header-logo">
+            <span>🦷</span>
+            <div class="login-header-brand">Dent<em>Care</em></div>
+          </div>
+          <div class="login-welcome">WELCOME BACK</div>
+        </div>
+        <div class="login-body">
+          <div class="login-tab-row">
+            <div class="login-tab active">Sign In</div>
+            <div class="login-tab">Sign Up</div>
+          </div>
+          <div class="login-field focused">
+            <span class="login-field-icon">✉</span>
+            <span class="login-field-placeholder">Email address</span>
+          </div>
+          <div class="login-field">
+            <span class="login-field-icon">🔒</span>
+            <span class="login-field-placeholder">Password</span>
+          </div>
+          <div class="login-forgot">Forgot password?</div>
+          <div class="login-btn">Sign In →</div>
+          <div class="login-divider">
+            <div class="login-divider-line"></div>
+            <div class="login-divider-text">or continue with</div>
+            <div class="login-divider-line"></div>
+          </div>
+          <div class="login-social-row">
+            <div class="login-social">🌐 Google</div>
+            <div class="login-social">🍎 Apple</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">2 · Login / Sign Up</div>
+  </div>
+
+  <!-- SCREEN 3: DASHBOARD -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="screen dash-screen">
+        <div class="dash-header">
+          <div class="dash-header-top">
+            <div class="dash-brand">Dent<em>Care</em></div>
+            <div class="dash-avatar">👤</div>
+          </div>
+          <div class="dash-greeting">Good Morning, Dr. Umar 👋</div>
+          <div class="dash-header-wave"></div>
+        </div>
+        <div class="dash-stats-row">
+          <div class="dash-stat"><div class="dash-stat-num">24</div><div class="dash-stat-label">Scans</div></div>
+          <div class="dash-stat"><div class="dash-stat-num">18</div><div class="dash-stat-label">Normal</div></div>
+          <div class="dash-stat"><div class="dash-stat-num">6</div><div class="dash-stat-label">Review</div></div>
+        </div>
+        <div class="dash-section-title">Analyze Image</div>
+        <div class="dash-btn-row">
+          <div class="dash-btn xray">
+            <div class="dash-btn-shine"></div>
+            <div class="dash-btn-icon">🩻</div>
+            <div class="dash-btn-text">
+              <span class="dash-btn-title">X-Ray Image</span>
+              <span class="dash-btn-subtitle">Dental X-Ray Analysis</span>
+            </div>
+            <div class="dash-btn-arrow">›</div>
+          </div>
+          <div class="dash-btn clinical">
+            <div class="dash-btn-shine"></div>
+            <div class="dash-btn-icon">📷</div>
+            <div class="dash-btn-text">
+              <span class="dash-btn-title">Clinical Image</span>
+              <span class="dash-btn-subtitle">Oral Photo Analysis</span>
+            </div>
+            <div class="dash-btn-arrow">›</div>
+          </div>
+        </div>
+        <div class="dash-section-title">Recent Scans</div>
+        <div class="dash-recent">
+          <div class="dash-recent-item">
+            <div class="dash-recent-dot" style="background:#1565C0"></div>
+            <div class="dash-recent-info">
+              <div class="dash-recent-name">Patient X-Ray #12</div>
+              <div class="dash-recent-time">2h ago · X-Ray</div>
+            </div>
+            <div class="dash-recent-badge badge-normal">Normal</div>
+          </div>
+          <div class="dash-recent-item">
+            <div class="dash-recent-dot" style="background:#43A047"></div>
+            <div class="dash-recent-info">
+              <div class="dash-recent-name">Clinical Scan #8</div>
+              <div class="dash-recent-time">5h ago · Clinical</div>
+            </div>
+            <div class="dash-recent-badge badge-review">Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">3 · Dashboard</div>
+  </div>
+
+  <!-- SCREEN 4: UPLOAD -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="screen upload-screen">
+        <div class="upload-header">
+          <div class="upload-header-top">
+            <div class="upload-back">‹</div>
+            <div>
+              <div class="upload-title">X-Ray Upload</div>
+              <div class="upload-subtitle">Upload your dental X-Ray image</div>
+            </div>
+          </div>
+          <div class="upload-header-wave"></div>
+        </div>
+        <div class="upload-body">
+          <div class="upload-zone">
+            <div class="upload-zone-bg"></div>
+            <div class="upload-zone-icon">🩻</div>
+            <div class="upload-zone-title">Drop image here</div>
+            <div class="upload-zone-sub">PNG, JPG, DICOM supported</div>
+            <div class="upload-zone-btn">Browse Files</div>
+          </div>
+          <div class="upload-or">
+            <div class="upload-or-line"></div>
+            <div class="upload-or-text">or</div>
+            <div class="upload-or-line"></div>
+          </div>
+          <div class="upload-camera-btn">
+            <div class="upload-camera-icon">📸</div>
+            <div>
+              <div class="upload-camera-text">Use Camera</div>
+              <div class="upload-camera-sub">Take a photo directly</div>
+            </div>
+          </div>
+          <div class="upload-tip">
+            <div class="upload-tip-icon">💡</div>
+            <div class="upload-tip-text">For best results, ensure the image is clear and well-lit. Minimum 512×512 pixels recommended.</div>
+          </div>
+          <div class="login-btn">Analyze Image →</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">4 · Upload</div>
+  </div>
+
+  <!-- SCREEN 5: RESULT -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="screen result-screen">
+        <div class="result-header">
+          <div class="result-header-top">
+            <div class="result-back">‹</div>
+            <div>
+              <div class="result-title">Analysis Result</div>
+              <div class="result-subtitle">AI-Powered Diagnosis</div>
+            </div>
+          </div>
+          <div class="result-header-wave"></div>
+        </div>
+        <div class="result-body">
+          <div class="result-image-preview">
+            <div class="result-img-area">🩻</div>
+            <div class="result-img-meta">X-Ray · Analyzed 2s ago</div>
+          </div>
+          <div class="result-status-card">
+            <div class="result-status-icon">✅</div>
+            <div>
+              <div class="result-status-title">Healthy — No Issues</div>
+              <div class="result-status-sub">AI confidence: 94.2%</div>
+            </div>
+          </div>
+          <div class="result-findings">
+            <div class="result-findings-title">Detection Breakdown</div>
+            <div class="result-bar-row">
+              <div class="result-bar-label-row">
+                <span class="result-bar-label">Cavity Detection</span>
+                <span class="result-bar-pct" style="color:#43A047">2%</span>
+              </div>
+              <div class="result-bar-track"><div class="result-bar-fill" style="width:2%;background:linear-gradient(90deg,#66BB6A,#43A047)"></div></div>
+            </div>
+            <div class="result-bar-row">
+              <div class="result-bar-label-row">
+                <span class="result-bar-label">Bone Loss</span>
+                <span class="result-bar-pct" style="color:#43A047">5%</span>
+              </div>
+              <div class="result-bar-track"><div class="result-bar-fill" style="width:5%;background:linear-gradient(90deg,#66BB6A,#43A047)"></div></div>
+            </div>
+            <div class="result-bar-row">
+              <div class="result-bar-label-row">
+                <span class="result-bar-label">Tartar Buildup</span>
+                <span class="result-bar-pct" style="color:#FF8F00">38%</span>
+              </div>
+              <div class="result-bar-track"><div class="result-bar-fill" style="width:38%;background:linear-gradient(90deg,#FFD54F,#FF8F00)"></div></div>
+            </div>
+          </div>
+          <div class="result-action-row">
+            <div class="result-action-btn primary">Save Report</div>
+            <div class="result-action-btn secondary">Share PDF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">5 · Result</div>
+  </div>
+
+</div>
+
+<!-- COLOR PALETTE -->
+<div class="palette-section">
+  <div class="palette-title">🎨 Color Palette</div>
+  <div class="palette-grid">
+    <div class="palette-chip">
+      <div class="palette-color" style="background:#1565C0"></div>
+      <div class="palette-info"><div class="palette-name">Primary Blue</div><div class="palette-hex">#1565C0</div></div>
+    </div>
+    <div class="palette-chip">
+      <div class="palette-color" style="background:#42A5F5"></div>
+      <div class="palette-info"><div class="palette-name">Light Blue</div><div class="palette-hex">#42A5F5</div></div>
+    </div>
+    <div class="palette-chip">
+      <div class="palette-color" style="background:#0D2B6B"></div>
+      <div class="palette-info"><div class="palette-name">Dark Navy</div><div class="palette-hex">#0D2B6B</div></div>
+    </div>
+    <div class="palette-chip">
+      <div class="palette-color" style="background:#43A047"></div>
+      <div class="palette-info"><div class="palette-name">Primary Green</div><div class="palette-hex">#43A047</div></div>
+    </div>
+    <div class="palette-chip">
+      <div class="palette-color" style="background:#66BB6A"></div>
+      <div class="palette-info"><div class="palette-name">Light Green</div><div class="palette-hex">#66BB6A</div></div>
+    </div>
+    <div class="palette-chip">
+      <div class="palette-color" style="background:#F0F6FF"></div>
+      <div class="palette-info"><div class="palette-name">Background</div><div class="palette-hex">#F0F6FF</div></div>
+    </div>
+    <div class="palette-chip">
+      <div class="palette-color" style="background:#0D1B2A"></div>
+      <div class="palette-info"><div class="palette-name">Text Dark</div><div class="palette-hex">#0D1B2A</div></div>
+    </div>
+    <div class="palette-chip">
+      <div class="palette-color" style="background:#8BAAC8"></div>
+      <div class="palette-info"><div class="palette-name">Text Light</div><div class="palette-hex">#8BAAC8</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DESIGN SPECS -->
+<div class="specs-section">
+  <div class="specs-title">📐 Design Specs</div>
+  <div class="specs-grid">
+    <div class="spec-card"><div class="spec-label">Screen Size</div><div class="spec-value">390 × 844 px</div></div>
+    <div class="spec-card"><div class="spec-label">Border Radius (Cards)</div><div class="spec-value">22px</div></div>
+    <div class="spec-card"><div class="spec-label">Border Radius (Buttons)</div><div class="spec-value">12–14px</div></div>
+    <div class="spec-card"><div class="spec-label">Heading Font</div><div class="spec-value">Playfair Display Bold</div></div>
+    <div class="spec-card"><div class="spec-label">Body Font</div><div class="spec-value">DM Sans Regular</div></div>
+    <div class="spec-card"><div class="spec-label">Button Height</div><div class="spec-value">48px</div></div>
+    <div class="spec-card"><div class="spec-label">Header Padding</div><div class="spec-value">14px 14px 22px</div></div>
+    <div class="spec-card"><div class="spec-label">Card Shadow</div><div class="spec-value">0 8px 32px rgba(21,101,192,0.13)</div></div>
+    <div class="spec-card"><div class="spec-label">Stat Card Radius</div><div class="spec-value">13px</div></div>
+    <div class="spec-card"><div class="spec-label">Button Shadow (Blue)</div><div class="spec-value">0 6px 20px rgba(21,101,192,0.28)</div></div>
+  </div>
+</div>
+
+</body>
+</html>
